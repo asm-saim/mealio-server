@@ -4,10 +4,11 @@ import { z } from "zod";
 const schema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().default(5000),
-  CLIENT_URL: z.string().url(),
+  CLIENT_URL: z.string().min(1),
+
+  MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
   // Required later; optional for now so the server boots
-  MONGODB_URI: z.string().optional(),
   AUTH_JWKS_URL: z.string().url().optional(),
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
@@ -17,7 +18,10 @@ const schema = z.object({
 const parsed = schema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error("Invalid environment variables:", parsed.error.flatten().fieldErrors);
+  console.error("Invalid environment variables:");
+  for (const issue of parsed.error.issues) {
+    console.error(` - ${issue.path.join(".")}: ${issue.message}`);
+  }
   process.exit(1);
 }
 
