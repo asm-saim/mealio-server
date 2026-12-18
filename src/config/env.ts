@@ -8,8 +8,15 @@ const schema = z.object({
 
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
-  // Required later; optional for now so the server boots
-  AUTH_JWKS_URL: z.string().url().optional(),
+  // BetterAuth JWT verification
+  AUTH_ISSUER: z
+    .string()
+    .url("AUTH_ISSUER is required")
+    .transform((v) => v.replace(/\/+$/, "")),
+
+  AUTH_JWKS_URL: z.string().url("AUTH_JWKS_URL is required"),
+
+  // Optional integrations
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
@@ -19,9 +26,11 @@ const parsed = schema.safeParse(process.env);
 
 if (!parsed.success) {
   console.error("Invalid environment variables:");
+
   for (const issue of parsed.error.issues) {
     console.error(` - ${issue.path.join(".")}: ${issue.message}`);
   }
+
   process.exit(1);
 }
 
