@@ -3,6 +3,10 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import { env } from "./config/env.js";
+import { getDb } from "./config/db.js";
+import { ensureDb } from "./middlewares/ensureDb.js";
+import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+import { asyncHandler } from "./utils/asyncHandler.js";
 
 const app = express();
 
@@ -25,6 +29,7 @@ app.get("/", (_req, res) => {
   res.json({ name: "Mealio API", status: "running" });
 });
 
+// Does not touch the database
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
@@ -33,9 +38,23 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// Temporary 404 handler (replaced by the global error handler in Part 2)
-app.use((req, res) => {
-  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
-});
+// Everything below this line has a live database connection
+app.use(ensureDb);
+
+app.get(
+  "/api/health/db",
+  asyncHandler(async (_req, res) => {
+    const db = getDb();
+    await db.command({ ping: 1 });
+    res.json({ status: "ok", database: db.databaseName });
+  })
+);
+
+// Feature routers are mounted here in later parts:
+// app.use("/api/categories", categoryRoutes);
+// app.use("/api/packages", packageRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
