@@ -7,10 +7,12 @@ import { getDb } from "./config/db.js";
 import { ensureDb } from "./middlewares/ensureDb.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { asyncHandler } from "./utils/asyncHandler.js";
+import meRoutes from "./modules/me/me.routes.js";
 
 const app = express();
 
 app.use(helmet());
+
 app.use(
   cors({
     origin: env.CLIENT_URL.split(",").map((o) => o.trim()),
@@ -19,10 +21,11 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
 if (env.NODE_ENV !== "test") app.use(morgan("dev"));
 
-// NOTE (Part 12): the Stripe webhook route needs express.raw() and must be
-// registered BEFORE express.json().
+// NOTE (Part 12): The Stripe webhook route needs express.raw()
+// and must be registered BEFORE express.json().
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/", (_req, res) => {
@@ -46,11 +49,15 @@ app.get(
   asyncHandler(async (_req, res) => {
     const db = getDb();
     await db.command({ ping: 1 });
+
     res.json({ status: "ok", database: db.databaseName });
   })
 );
 
-// Feature routers are mounted here in later parts:
+// Current user routes
+app.use("/api/me", meRoutes);
+
+// Feature routers will be mounted here
 // app.use("/api/categories", categoryRoutes);
 // app.use("/api/packages", packageRoutes);
 
