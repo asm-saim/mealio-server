@@ -10,7 +10,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "db:indexes": "tsx src/scripts/createIndexes.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
