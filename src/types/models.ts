@@ -11,10 +11,20 @@ export type BookingStatus =
   | "rejected"
   | "cancelled";
 
-export type PaymentStatus = "unpaid" | "pending" | "paid" | "failed" | "refunded";
+export type PaymentStatus =
+  | "unpaid"
+  | "pending"
+  | "paid"
+  | "failed"
+  | "refunded";
 export type TransactionStatus = "pending" | "paid" | "failed" | "refunded";
 export type PackageVisibility = "published" | "hidden";
-export type FoodCategory = "appetizer" | "main_course" | "dessert" | "beverage" | "side";
+export type FoodCategory =
+  | "appetizer"
+  | "main_course"
+  | "dessert"
+  | "beverage"
+  | "side";
 
 export interface Category {
   _id?: ObjectId;
@@ -49,6 +59,7 @@ export interface CateringPackage {
   visibility: PackageVisibility;
   isFeatured: boolean;
   isDeleted: boolean; // soft delete protects booking history
+  deletedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
