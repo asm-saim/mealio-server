@@ -8,6 +8,9 @@ import { ensureDb } from "./middlewares/ensureDb.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { asyncHandler } from "./utils/asyncHandler.js";
 import meRoutes from "./modules/me/me.routes.js";
+import categoryRoutes from "./modules/categories/category.routes.js";
+import packageRoutes from "./modules/packages/package.routes.js";
+
 
 const app = express();
 
@@ -56,6 +59,8 @@ app.get(
 
 // Current user routes
 app.use("/api/me", meRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/packages", packageRoutes);
 
 // Feature routers will be mounted here
 // app.use("/api/categories", categoryRoutes);
