@@ -11,7 +11,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "tsc --noEmit",
-    "db:indexes": "tsx src/scripts/createIndexes.ts"
+    "db:indexes": "tsx src/scripts/createIndexes.ts",
+    "db:seed": "tsx src/scripts/seed.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
