@@ -13,6 +13,8 @@ import packageRoutes from "./modules/packages/package.routes.js";
 import contactRoutes from "./modules/contact/contact.routes.js";
 import reviewRoutes from "./modules/reviews/review.routes.js";
 import statsRoutes from "./modules/stats/stats.routes.js";
+import bookingRoutes from "./modules/bookings/booking.routes.js";
+import notificationRoutes from "./modules/notifications/notification.routes.js";
 
 const app = express();
 
@@ -67,6 +69,8 @@ app.use("/api/packages", packageRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/contact", contactRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Feature routers will be mounted here
 // app.use("/api/categories", categoryRoutes);
