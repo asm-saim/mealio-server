@@ -137,4 +137,5 @@ export interface ContactMessage {
   subject: string;
   message: string;
   createdAt: Date;
+  isDemo?: boolean;
 }

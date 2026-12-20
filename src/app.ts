@@ -10,7 +10,9 @@ import { asyncHandler } from "./utils/asyncHandler.js";
 import meRoutes from "./modules/me/me.routes.js";
 import categoryRoutes from "./modules/categories/category.routes.js";
 import packageRoutes from "./modules/packages/package.routes.js";
-
+import contactRoutes from "./modules/contact/contact.routes.js";
+import reviewRoutes from "./modules/reviews/review.routes.js";
+import statsRoutes from "./modules/stats/stats.routes.js";
 
 const app = express();
 
@@ -61,6 +63,10 @@ app.get(
 app.use("/api/me", meRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/packages", packageRoutes);
+app.use("/api/packages", packageRoutes);
+app.use("/api/reviews", reviewRoutes);
+app.use("/api/stats", statsRoutes);
+app.use("/api/contact", contactRoutes);
 
 // Feature routers will be mounted here
 // app.use("/api/categories", categoryRoutes);
