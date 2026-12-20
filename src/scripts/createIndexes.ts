@@ -1,3 +1,4 @@
+
 import { closeDB, collections, connectDB } from "../config/db.js";
 
 async function run() {
@@ -20,6 +21,7 @@ async function run() {
   const transactions = collections.transactions();
   await transactions.createIndex({ transactionId: 1 }, { unique: true });
   await transactions.createIndex({ bookingId: 1 });
+
   // Database-level guarantee: only ONE successful payment per booking
   await transactions.createIndex(
     { bookingId: 1 },
@@ -32,7 +34,15 @@ async function run() {
 
   await collections.reviews().createIndex({ bookingId: 1 }, { unique: true });
   await collections.reviews().createIndex({ packageId: 1 });
+
   await collections.notifications().createIndex({ userId: 1, createdAt: -1 });
+
+  // Additional booking indexes
+  await bookings.createIndex({ managerId: 1, eventDate: 1 });
+  await bookings.createIndex({ managerId: 1, createdAt: -1 });
+
+  // Notification read-status index
+  await collections.notifications().createIndex({ userId: 1, isRead: 1 });
 
   console.log("Indexes created");
 }
