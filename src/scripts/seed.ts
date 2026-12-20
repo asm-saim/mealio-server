@@ -90,6 +90,49 @@ async function run() {
     );
   }
 
+
+  // Placeholder testimonials, flagged isDemo so they are easy to find and remove later
+  const DEMO_REVIEWS = [
+    {
+      pkg: "Royal Wedding Feast",
+      name: "Farhana Akter",
+      rating: 5,
+      comment:
+        "The biryani was the talk of the evening and the team set up and served without any fuss. Booking through Mealio was far easier than calling around.",
+    },
+    {
+      pkg: "Executive Working Lunch",
+      name: "Tanvir Hasan",
+      rating: 5,
+      comment:
+        "Lunch boxes arrived on time and neatly packed for our whole training session. Fixed pricing meant no surprises on the bill.",
+    },
+    {
+      pkg: "BBQ Garden Party",
+      name: "Mehjabin Rahman",
+      rating: 4,
+      comment:
+        "The live grill was a hit with our guests. Clear menu, clear price, and I only paid once everything was done.",
+    },
+  ];
+
+  for (const [i, r] of DEMO_REVIEWS.entries()) {
+    const pkg = await collections
+      .packages()
+      .findOne({ name: r.pkg, isDeleted: false }, { projection: { _id: 1 } });
+    if (!pkg?._id) continue;
+
+    await collections.reviews().updateOne(
+      { isDemo: true, customerName: r.name, packageId: pkg._id },
+      {
+        $set: { rating: r.rating, comment: r.comment, customerId: "demo" },
+        $setOnInsert: { bookingId: new ObjectId(), createdAt: new Date(base - i * 3_600_000) },
+      },
+      { upsert: true }
+    );
+  }
+
+
   const [categoryCount, packageCount] = await Promise.all([
     collections.categories().countDocuments(),
     collections.packages().countDocuments({ isDeleted: false }),
