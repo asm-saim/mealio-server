@@ -79,12 +79,14 @@ export interface Booking {
   customerId: string;
   customerName: string;
   customerEmail: string;
+  contactPhone: string;
   managerId: string;
   eventType: string;
   eventDate: Date;
   location: string;
   guestCount: number;
   specialRequirements?: string;
+  rejectionReason?: string;
   totalAmount: number; // always computed on the server
   status: BookingStatus;
   paymentStatus: PaymentStatus;
