@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -7,6 +8,7 @@ import { getDb } from "./config/db.js";
 import { ensureDb } from "./middlewares/ensureDb.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { asyncHandler } from "./utils/asyncHandler.js";
+
 import meRoutes from "./modules/me/me.routes.js";
 import categoryRoutes from "./modules/categories/category.routes.js";
 import packageRoutes from "./modules/packages/package.routes.js";
@@ -15,6 +17,8 @@ import reviewRoutes from "./modules/reviews/review.routes.js";
 import statsRoutes from "./modules/stats/stats.routes.js";
 import bookingRoutes from "./modules/bookings/booking.routes.js";
 import notificationRoutes from "./modules/notifications/notification.routes.js";
+import paymentRoutes from "./modules/payments/payment.routes.js";
+import { stripeWebhook } from "./modules/payments/payment.webhook.js";
 
 const app = express();
 
@@ -31,8 +35,14 @@ app.use(
 
 if (env.NODE_ENV !== "test") app.use(morgan("dev"));
 
-// NOTE (Part 12): The Stripe webhook route needs express.raw()
-// and must be registered BEFORE express.json().
+// Stripe signs the RAW request body, so this route must come BEFORE express.json()
+app.post(
+  "/api/payments/webhook",
+  express.raw({ type: "application/json" }),
+  ensureDb,
+  stripeWebhook
+);
+
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/", (_req, res) => {
@@ -65,16 +75,12 @@ app.get(
 app.use("/api/me", meRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/packages", packageRoutes);
-app.use("/api/packages", packageRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/notifications", notificationRoutes);
-
-// Feature routers will be mounted here
-// app.use("/api/categories", categoryRoutes);
-// app.use("/api/packages", packageRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
