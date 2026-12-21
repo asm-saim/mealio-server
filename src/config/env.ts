@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import { z } from "zod";
 
@@ -5,6 +6,9 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().default(5000),
   CLIENT_URL: z.string().min(1),
+
+  PAYMENT_CURRENCY: z.enum(["bdt", "usd"]).default("bdt"),
+  BDT_PER_USD: z.coerce.number().positive().default(122),
 
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
@@ -35,3 +39,6 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+
+// First entry of CLIENT_URL: where Stripe sends customers back after paying
+export const clientOrigin = env.CLIENT_URL.split(",")[0].trim().replace(/\/+$/, "");
