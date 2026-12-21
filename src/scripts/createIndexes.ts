@@ -44,6 +44,35 @@ async function run() {
   // Notification read-status index
   await collections.notifications().createIndex({ userId: 1, isRead: 1 });
 
+  // Only ONE pending transaction per booking
+  // Prevents duplicate checkouts from double clicks or multiple tabs
+  await transactions.createIndex(
+    { bookingId: 1 },
+    {
+      unique: true,
+      partialFilterExpression: { status: "pending" },
+      name: "one_pending_transaction_per_booking",
+    }
+  );
+
+  // Ensure gateway session IDs are unique
+  await transactions.createIndex(
+    { gatewaySessionId: 1 },
+    {
+      unique: true,
+      partialFilterExpression: { gatewaySessionId: { $type: "string" } },
+      name: "unique_gateway_session",
+    }
+  );
+
+  await transactions.createIndex(
+    { gatewayPaymentIntentId: 1 },
+    { sparse: true }
+  );
+
+  await transactions.createIndex({ customerId: 1, createdAt: -1 });
+  await transactions.createIndex({ managerId: 1, createdAt: -1 });
+
   console.log("Indexes created");
 }
 
