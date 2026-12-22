@@ -19,6 +19,7 @@ import bookingRoutes from "./modules/bookings/booking.routes.js";
 import notificationRoutes from "./modules/notifications/notification.routes.js";
 import paymentRoutes from "./modules/payments/payment.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
+import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import { stripeWebhook } from "./modules/payments/payment.webhook.js";
 
 const app = express();
@@ -83,6 +84,7 @@ app.use("/api/bookings", bookingRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
