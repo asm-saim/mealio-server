@@ -94,6 +94,7 @@ export interface Booking {
   flaggedAt?: Date;
   adminNote?: string;
   cancelReason?: string;
+  isDemo?: boolean;
   totalAmount: number; // always computed on the server
   status: BookingStatus;
   paymentStatus: PaymentStatus;
@@ -126,6 +127,7 @@ export interface Transaction {
   expiresAt?: Date;
   paidAt?: Date;
   refundedAt?: Date;
+  isDemo?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

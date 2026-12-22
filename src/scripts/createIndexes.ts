@@ -73,6 +73,13 @@ async function run() {
   await transactions.createIndex({ customerId: 1, createdAt: -1 });
   await transactions.createIndex({ managerId: 1, createdAt: -1 });
 
+  // Analytics
+  await bookings.createIndex({ status: 1, paymentStatus: 1 });
+  await bookings.createIndex({ createdAt: -1 });
+  await transactions.createIndex({ status: 1, paidAt: -1 });
+  await transactions.createIndex({ managerId: 1, status: 1, paidAt: -1 });
+  await transactions.createIndex({ customerId: 1, status: 1, paidAt: -1 });
+
   console.log("Indexes created");
 }
 
