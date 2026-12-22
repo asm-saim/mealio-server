@@ -22,27 +22,62 @@ import {
 } from "./package.schema.js";
 
 const router = Router();
-const manager = [verifyJWT, requireRole("manager")];
 
-// Public
+const manager = [verifyJWT, requireRole("manager")];
+const managerOrAdmin = [verifyJWT, requireRole("manager", "admin")];
+
+/* ---------------------------- public ---------------------------- */
+
 router.get("/", validate({ query: listPackagesQuery }), getPackages);
 router.get("/featured", validate({ query: featuredQuery }), getFeatured);
 
-// Manager (static paths before "/:id")
-router.get("/mine", ...manager, validate({ query: minePackagesQuery }), getMinePackages);
-router.get("/mine/:id", ...manager, validate({ params: idParamsSchema }), getMinePackage);
+/* ---------------------------- manager ---------------------------- */
 
-// Public detail
-router.get("/:id", validate({ params: idParamsSchema }), getPackage);
+router.get(
+  "/mine",
+  ...manager,
+  validate({ query: minePackagesQuery }),
+  getMinePackages
+);
 
-// Manager write operations (ownership is checked inside the service)
-router.post("/", ...manager, validate({ body: createPackageSchema }), postPackage);
+/* ------------------------ manager or admin ------------------------ */
+
+router.get(
+  "/mine/:id",
+  ...managerOrAdmin,
+  validate({ params: idParamsSchema }),
+  getMinePackage
+);
+
 router.patch(
   "/:id",
-  ...manager,
+  ...managerOrAdmin,
   validate({ params: idParamsSchema, body: updatePackageSchema }),
   patchPackage
 );
-router.delete("/:id", ...manager, validate({ params: idParamsSchema }), removePackage);
+
+router.delete(
+  "/:id",
+  ...managerOrAdmin,
+  validate({ params: idParamsSchema }),
+  removePackage
+);
+
+/* ---------------------------- public detail ---------------------------- */
+
+router.get(
+  "/:id",
+  validate({ params: idParamsSchema }),
+  getPackage
+);
+
+/* ---------------------------- manager write ---------------------------- */
+
+router.post(
+  "/",
+  ...manager,
+  validate({ body: createPackageSchema }),
+  postPackage
+);
 
 export default router;

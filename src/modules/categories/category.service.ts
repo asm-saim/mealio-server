@@ -21,6 +21,7 @@ export function listCategories() {
                 $expr: { $eq: ["$categoryId", "$$cid"] },
                 isDeleted: false,
                 visibility: "published",
+                ownerSuspended: { $ne: true },
               },
             },
             { $count: "n" },

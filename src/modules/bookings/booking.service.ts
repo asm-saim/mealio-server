@@ -59,6 +59,7 @@ export async function createBooking(
     _id: toObjectId(input.packageId),
     isDeleted: false,
     visibility: "published",
+    ownerSuspended: { $ne: true },
   });
 
   if (!pkg?._id) {
@@ -293,11 +294,19 @@ export async function getBooking(id: ObjectId, user: AuthUser) {
     managerId: _managerId,
     customerId: _customerId,
     statusHistory,
+    flagged,
+    flaggedAt,
+    adminNote,
     ...rest
   } = booking;
 
   return {
     ...rest,
+
+    // Flags and private notes are for admins only
+    ...(user.role === "admin"
+      ? { flagged: Boolean(flagged), flaggedAt, adminNote }
+      : {}),
 
     statusHistory: statusHistory.map(({ status, at }) => ({
       status,
