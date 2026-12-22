@@ -59,6 +59,7 @@ export interface CateringPackage {
   visibility: PackageVisibility;
   isFeatured: boolean;
   isDeleted: boolean; // soft delete protects booking history
+  ownerSuspended?: boolean;
   deletedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -89,6 +90,10 @@ export interface Booking {
   rejectionReason?: string;
   completedAt?: Date;
   paidAt?: Date;
+  flagged?: boolean;
+  flaggedAt?: Date;
+  adminNote?: string;
+  cancelReason?: string;
   totalAmount: number; // always computed on the server
   status: BookingStatus;
   paymentStatus: PaymentStatus;
