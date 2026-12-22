@@ -11,7 +11,9 @@
     "start": "node dist/server.js",
     "lint": "tsc --noEmit",
     "db:indexes": "tsx src/scripts/createIndexes.ts",
-    "db:seed": "tsx src/scripts/seed.ts"
+    "db:seed": "tsx src/scripts/seed.ts",
+    "db:demo": "tsx src/scripts/seedDemo.ts",
+    "db:demo:clear": "tsx src/scripts/seedDemo.ts clear"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
