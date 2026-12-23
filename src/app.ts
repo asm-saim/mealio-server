@@ -20,9 +20,13 @@ import notificationRoutes from "./modules/notifications/notification.routes.js";
 import paymentRoutes from "./modules/payments/payment.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
+import aiRoutes from "./modules/ai/ai.routes.js";
 import { stripeWebhook } from "./modules/payments/payment.webhook.js";
 
 const app = express();
+
+// Behind Vercel's proxy: read the real visitor IP (needed by the rate limiter)
+app.set("trust proxy", 1);
 
 app.use(helmet());
 
@@ -85,6 +89,7 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

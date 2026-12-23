@@ -16,10 +16,11 @@
     "db:demo:clear": "tsx src/scripts/seedDemo.ts clear"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
+    "@google/genai": "^3.12.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "jose": "^6.3.1",
     "mongodb": "^7.10.1",

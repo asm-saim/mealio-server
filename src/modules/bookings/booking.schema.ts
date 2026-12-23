@@ -64,3 +64,14 @@ export const rejectBookingSchema = z
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 export type ListBookingsQuery = z.infer<typeof listBookingsQuery>;
 export type RejectBookingInput = z.infer<typeof rejectBookingSchema>;
+
+export const eventsQuery = paginationQuery.extend({
+  view: z.enum(["upcoming", "ongoing", "completed", "all"]).default("upcoming"),
+});
+
+export const eventStatusSchema = z.object({
+  status: z.enum(["preparation", "in_progress", "completed"], "Choose a valid status"),
+});
+
+export type EventsQuery = z.infer<typeof eventsQuery>;
+export type EventStatusInput = z.infer<typeof eventStatusSchema>;

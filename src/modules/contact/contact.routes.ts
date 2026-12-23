@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { collections } from "../../config/db.js";
+import { contactLimiter } from "../../middlewares/rateLimit.js";
 import { validate } from "../../middlewares/validate.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 
@@ -24,6 +25,7 @@ const contactSchema = z.object({
 
 router.post(
   "/",
+  contactLimiter,
   validate({ body: contactSchema }),
   asyncHandler(async (req, res) => {
     const { website, ...data } = req.body as z.infer<typeof contactSchema>;
