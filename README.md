@@ -4,7 +4,7 @@ Express and MongoDB REST API for Mealio.
 
 - **Live API:** <https://mealio-server.vercel.app>
 - **Client repository:** <https://github.com/asm-saim/mealio-client>
-- **Live site:** <https://mealio-client.vercel.app>
+- **Live site:** <https://mealio-v1.vercel.app>
 
 ## Purpose
 Provides packages, bookings, payments, analytics, notifications and the AI assistant, with
